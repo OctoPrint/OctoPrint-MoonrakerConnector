@@ -236,6 +236,21 @@ class MoonrakerConnectorPlugin(
             aspect_ratio=webcam.aspect_ratio,
         )
 
+    # ~~ Software update hook
+
+    def get_update_information(self):
+        return {
+            "moonraker_connector": {
+                "displayName": "Moonraker Connector",
+                "displayVersion": self._plugin_version,
+                "type": "github_release",
+                "user": "OctoPrint",
+                "repo": "OctoPrint-MoonrakerConnector",
+                "current": self._plugin_version,
+                "pip": "https://github.com/OctoPrint/OctoPrint-MoonrakerConnector/archive/{target_version}.zip",
+            }
+        }
+
 
 __plugin_name__ = "Moonraker Connector"
 __plugin_author__ = "Gina Häußge"
@@ -243,3 +258,6 @@ __plugin_description__ = "A printer connector plugin to support communication wi
 __plugin_license__ = "AGPLv3"
 __plugin_pythoncompat__ = ">=3.9,<4"
 __plugin_implementation__ = MoonrakerConnectorPlugin()
+__plugin_hooks__ = {
+    "octoprint.plugin.softwareupdate.check_config": __plugin_implementation__.get_update_information,
+}
