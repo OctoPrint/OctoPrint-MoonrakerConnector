@@ -23,6 +23,7 @@ from octoprint.printer import (
     PrinterFilesUsage,
 )
 from octoprint.printer.connection import (
+    PRINTING_STATES,
     ConnectedPrinter,
     ConnectedPrinterState,
     FirmwareInformation,
@@ -678,6 +679,9 @@ class ConnectedMoonrakerPrinter(
                     self.set_job(job)
                     self._listener.on_printer_job_changed(job)
 
+                    self._progress = None
+                    self._job_delay = 0.0
+
                     self.state = ConnectedPrinterState.PRINTING
 
                 self._client.query_print_status().add_done_callback(on_status)
@@ -714,6 +718,10 @@ class ConnectedMoonrakerPrinter(
         total_duration: float = None,
         print_duration: float = None,
     ):
+        # we are only interested in progress if we are printing
+        if self.state not in PRINTING_STATES:
+            return
+
         if self._progress is None and self.current_job is not None:
             self._progress = JobProgress(
                 job=self.current_job,
@@ -729,13 +737,19 @@ class ConnectedMoonrakerPrinter(
 
         dirty = False
 
-        if progress is not None:
+        if (
+            progress is not None and progress > self._progress.progress
+        ):  # ensure we only move forward, reset happens on job start/change
             self._progress.progress = progress
             dirty = True
-        if file_position is not None:
+        if (
+            file_position is not None and file_position > self._progress.pos
+        ):  # ensure we only move forward, reset happens on job start/change
             self._progress.pos = file_position
             dirty = True
-        if print_duration is not None:
+        if (
+            print_duration is not None and print_duration > self._progress.elapsed
+        ):  # ensure we only move forward, reset happens on job start/change
             self._progress.elapsed = print_duration
             if self._progress.progress:
                 if not self._job_delay:
