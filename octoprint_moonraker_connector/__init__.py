@@ -106,7 +106,13 @@ class MoonrakerConnectorPlugin(
                 "connector": "moonraker",
                 "template": "moonraker_connector_connection_option.jinja2",
                 "custom_bindings": True,
-            }
+            },
+            {
+                "type": "settings",
+                "name": gettext("Moonraker Connection"),
+                "template": "moonraker_connector_settings.jinja2",
+                "custom_bindings": False,
+            },
         ]
 
     def is_template_autoescaped(self):

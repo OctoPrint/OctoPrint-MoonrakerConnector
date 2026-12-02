@@ -1,0 +1,16 @@
+<h3>{{ _("Moonraker Connector Settings") }}</h3>
+<form class="form-horizontal" onsubmit="return false;">
+    <fieldset>
+        <legend>{{ _("Behaviour") }}</legend>
+        <div class="control-group">
+            <div class="controls">
+                <label class="checkbox">
+                    <input type="checkbox"
+                           data-bind="checked: settings.plugins.moonraker_connector.emergency_stop_on_cancel">
+                    {{ _("Send Emergency Stop on Cancel") }}
+                    <span class="help-block">{{ _("Speeds up cancelling print jobs at the cost of an automatic firmware restart being necessary.") }}</span>
+                </label>
+            </div>
+        </div>
+    </fieldset>
+</form>
