@@ -42,3 +42,13 @@ First try connecting without an API key - plenty of vendors seem to ship their p
 in which case you won't need an API key.
 
 Otherwise, look into the settings of the provided web interface.
+
+## Configuration
+
+A settings dialog is available under Settings > Moonraker Connection. There's currently only one setting there
+
+### Behaviour: Send Emergency Stop on Cancel
+
+Moonraker/Klipper can be quite slow to actually cancel a print once you've send a cancel request. Checking this option will make the Connector
+not send a cancel request but instead an emergency stop command, immediately followed up by `FIRMWARE_RESTART` to reconnect. That makes
+cancelling much faster, at the cost of a firmware restart.
