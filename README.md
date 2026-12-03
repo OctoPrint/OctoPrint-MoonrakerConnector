@@ -16,6 +16,14 @@ Successfully tested against:
 This is still a work in progress, please report back any issues or successful tests
 at [the plugin's issue tracker](https://github.com/OctoPrint/OctoPrint-MoonrakerConnector/issues).
 
+> [!NOTE]
+>
+> This plugin is incompatible to the [OctoKlipper](https://plugins.octoprint.org/plugins/klipper/) plugin. If you have that installed, you won't be able
+> to use the Moonraker Connector plugin. OctoKlipper hijacks the connection dialog and changes it to its
+> own thing, effectively removing the parts that you'd need to utilize the Moonraker Connector.
+>
+> Use either OctoKlipper **or** the Moonraker Connector.
+
 ## Setup
 
 Install via the bundled [Plugin Manager](https://docs.octoprint.org/en/main/bundledplugins/pluginmanager.html)
